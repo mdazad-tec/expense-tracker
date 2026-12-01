@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack — Expense Tracker & Budget Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>FinTrack Dashboard</h1>
+        <p>Personal Expense Tracker & Monthly Budget Analyzer</p>
+      </div>
+      <div class="budget-box">
+        <label for="budgetInput">Monthly Budget (₹):</label>
+        <input type="number" id="budgetInput" placeholder="e.g. 25000" />
+        <button id="setBudgetBtn">Set</button>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="cards">
+      <div class="card">
+        <h3>Total Budget</h3>
+        <p id="totalBudget">₹0</p>
+      </div>
+      <div class="card">
+        <h3>Total Expenses</h3>
+        <p id="totalExpense" class="danger">₹0</p>
+      </div>
+      <div class="card">
+        <h3>Remaining Balance</h3>
+        <p id="remainingBalance" class="success">₹0</p>
+      </div>
+    </section>
+
+    <div id="alertBanner" class="alert hidden">
+      ⚠️ Warning: You have exceeded 80% of your monthly budget!
+    </div>
+
+    <!-- Main Grid -->
+    <main class="grid">
+      <!-- Add Expense Form -->
+      <section class="panel">
+        <h2>Add New Expense</h2>
+        <form id="expenseForm">
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" id="title" placeholder="e.g. Grocery, Internet Bill" required />
+          </div>
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" id="amount" placeholder="e.g. 1200" min="1" required />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="category">
+              <option value="Food">Food & Dining</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills & Utilities</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="date" required />
+          </div>
+          <button type="submit" class="btn-primary">+ Add Expense</button>
+        </form>
+      </section>
+
+      <!-- Analytics Chart -->
+      <section class="panel">
+        <h2>Spending by Category</h2>
+        <div class="chart-wrapper">
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- Transaction History -->
+    <section class="panel history-panel">
+      <div class="history-header">
+        <h2>Recent Transactions</h2>
+        <select id="filterCategory">
+          <option value="All">All Categories</option>
+          <option value="Food">Food & Dining</option>
+          <option value="Transport">Transport</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills & Utilities</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="transactionList"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
